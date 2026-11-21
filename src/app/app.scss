@@ -1,0 +1,13 @@
+mat-toolbar {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+main {
+  padding-bottom: 24px;
+}

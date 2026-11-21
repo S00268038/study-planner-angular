@@ -19,4 +19,12 @@ export class TaskService {
   addTask(task: TaskInput): Observable<Task> {
     return this.http.post<Task>(this.apiUrl, task);
   }
+
+    updateTask(id: string, task: TaskInput): Observable<Task> {
+    return this.http.put<Task>(`${this.apiUrl}/${id}`, task);
+  }
+
+  deleteTask(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }

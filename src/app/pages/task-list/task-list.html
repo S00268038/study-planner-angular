@@ -1,0 +1,38 @@
+<div class="header">
+  <h1>Tasks</h1>
+
+  <mat-form-field appearance="outline" class="filter">
+    <mat-label>Priority</mat-label>
+    <mat-select [value]="priorityFilter()" (selectionChange)="priorityFilter.set($event.value)">
+      <mat-option value="">All</mat-option>
+      <mat-option value="low">Low</mat-option>
+      <mat-option value="medium">Medium</mat-option>
+      <mat-option value="high">High</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<div class="grid">
+  @for (t of visibleTasks(); track t._id) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ t.title }}</mat-card-title>
+        <mat-card-subtitle>{{ moduleName(t.module) }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        @if (t.description) {
+          <p>{{ t.description }}</p>
+        }
+        <p>Due: {{ t.dueDate | date: 'mediumDate' }}</p>
+        <p>Priority: {{ t.priority }}</p>
+        <mat-checkbox [checked]="t.completed" (change)="toggleCompleted(t)">Completed</mat-checkbox>
+      </mat-card-content>
+      <mat-card-actions>
+        <a matButton [routerLink]="['/tasks', t._id, 'edit']">Edit</a>
+        <button matButton type="button" (click)="deleteTask(t)">Delete</button>
+      </mat-card-actions>
+    </mat-card>
+  } @empty {
+    <p>No tasks to show.</p>
+  }
+</div>

@@ -1,1 +1,9 @@
-<router-outlet />
+<mat-toolbar>
+  <span>Study Planner</span>
+  <a matButton routerLink="/modules" routerLinkActive="active">Modules</a>
+  <a matButton routerLink="/tasks" routerLinkActive="active">Tasks</a>
+</mat-toolbar>
+
+<main>
+  <router-outlet />
+</main>
