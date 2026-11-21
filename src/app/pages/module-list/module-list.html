@@ -11,8 +11,8 @@
         <mat-card-subtitle>{{ m.code }}</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-        <p>Lecturer: {{ m.lecturer }}</p>
-        <p>Semester: {{ m.semester }}</p>
+         <a matButton [routerLink]="['/modules', m._id, 'edit']">Edit</a>
+        <button matButton type="button" (click)="deleteModule(m)">Delete</button>
       </mat-card-content>
     </mat-card>
   } @empty {

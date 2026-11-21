@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,15 +21,17 @@ import { ModuleService } from '../../services/module.service';
   templateUrl: './module-form.html',
   styleUrl: './module-form.scss',
 })
-export class ModuleForm {
+export class ModuleForm implements OnInit {
   private fb = inject(FormBuilder);
   private moduleService = inject(ModuleService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
 
+  // Filled in from the address when editing (/modules/<id>/edit). Empty when adding.
+  readonly id = input<string>();
+
   saving = signal(false);
 
-  // The form and its rules
   moduleForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(60)]],
     code: ['', [Validators.required, Validators.pattern(/^[A-Za-z]{3,4}[0-9]{5}$/)]],
@@ -37,8 +39,22 @@ export class ModuleForm {
     semester: [1, [Validators.required, Validators.min(1), Validators.max(2)]],
   });
 
+  // When editing: fetch the module and fill the boxes in
+  ngOnInit(): void {
+    const id = this.id();
+    if (id) {
+      this.moduleService.getModule(id).subscribe((m) =>
+        this.moduleForm.patchValue({
+          name: m.name,
+          code: m.code,
+          lecturer: m.lecturer,
+          semester: m.semester,
+        }),
+      );
+    }
+  }
+
   onSubmit(): void {
-    // If any rule is broken, show the messages and stop
     if (this.moduleForm.invalid) {
       this.moduleForm.markAllAsTouched();
       return;
@@ -46,8 +62,15 @@ export class ModuleForm {
 
     this.saving.set(true);
 
-    // Send the form values to the server through the service
-    this.moduleService.addModule(this.moduleForm.getRawValue()).subscribe({
+    const id = this.id();
+    const values = this.moduleForm.getRawValue();
+
+    // Editing sends a PUT (update); adding sends a POST (create)
+    const request = id
+      ? this.moduleService.updateModule(id, values)
+      : this.moduleService.addModule(values);
+
+    request.subscribe({
       next: () => {
         this.snackBar.open('Module saved', 'OK', { duration: 3000 });
         this.router.navigate(['/modules']);

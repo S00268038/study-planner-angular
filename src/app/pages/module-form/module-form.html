@@ -1,4 +1,4 @@
-<h1>Add a module</h1>
+<h1>{{ id() ? 'Edit module' : 'Add a module' }}</h1>
 
 <form [formGroup]="moduleForm" (ngSubmit)="onSubmit()" class="form">
   <mat-form-field appearance="outline">
