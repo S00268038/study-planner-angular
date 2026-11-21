@@ -1,6 +1,8 @@
 <div class="header">
   <h1>Tasks</h1>
 
+    <a matButton="filled" routerLink="/tasks/new">Add task</a>
+    
   <mat-form-field appearance="outline" class="filter">
     <mat-label>Priority</mat-label>
     <mat-select [value]="priorityFilter()" (selectionChange)="priorityFilter.set($event.value)">

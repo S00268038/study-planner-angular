@@ -1,0 +1,57 @@
+<h1>{{ id() ? 'Edit task' : 'Add a task' }}</h1>
+
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="form">
+  <mat-form-field appearance="outline">
+    <mat-label>Title</mat-label>
+    <input matInput formControlName="title" />
+    @if (taskForm.controls.title.hasError('required')) {
+      <mat-error>Title is required</mat-error>
+    } @else if (taskForm.controls.title.hasError('minlength')) {
+      <mat-error>Title must be at least 2 characters</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Description (optional)</mat-label>
+    <textarea matInput formControlName="description" rows="3"></textarea>
+    @if (taskForm.controls.description.hasError('maxlength')) {
+      <mat-error>Description can be at most 200 characters</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Due date</mat-label>
+    <input matInput type="date" formControlName="dueDate" />
+    @if (taskForm.controls.dueDate.hasError('required')) {
+      <mat-error>Due date is required</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Priority</mat-label>
+    <mat-select formControlName="priority">
+      <mat-option value="low">Low</mat-option>
+      <mat-option value="medium">Medium</mat-option>
+      <mat-option value="high">High</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Module</mat-label>
+    <mat-select formControlName="module">
+      @for (m of modules(); track m._id) {
+        <mat-option [value]="m._id">{{ m.name }}</mat-option>
+      }
+    </mat-select>
+    @if (taskForm.controls.module.hasError('required')) {
+      <mat-error>Please choose a module</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-checkbox formControlName="completed">Completed</mat-checkbox>
+
+  <div class="actions">
+    <button matButton="filled" type="submit" [disabled]="saving()">Save</button>
+    <a matButton routerLink="/tasks">Cancel</a>
+  </div>
+</form>
