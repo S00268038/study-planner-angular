@@ -1,0 +1,46 @@
+<h1>Add a module</h1>
+
+<form [formGroup]="moduleForm" (ngSubmit)="onSubmit()" class="form">
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" />
+    @if (moduleForm.controls.name.hasError('required')) {
+      <mat-error>Name is required</mat-error>
+    } @else if (moduleForm.controls.name.hasError('minlength')) {
+      <mat-error>Name must be at least 2 characters</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Code</mat-label>
+    <input matInput formControlName="code" placeholder="COMP07180" />
+    @if (moduleForm.controls.code.hasError('required')) {
+      <mat-error>Code is required</mat-error>
+    } @else if (moduleForm.controls.code.hasError('pattern')) {
+      <mat-error>Use letters then 5 digits, like COMP07180</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Lecturer</mat-label>
+    <input matInput formControlName="lecturer" />
+    @if (moduleForm.controls.lecturer.hasError('required')) {
+      <mat-error>Lecturer is required</mat-error>
+    } @else if (moduleForm.controls.lecturer.hasError('minlength')) {
+      <mat-error>Lecturer must be at least 2 characters</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Semester</mat-label>
+    <mat-select formControlName="semester">
+      <mat-option [value]="1">1</mat-option>
+      <mat-option [value]="2">2</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div class="actions">
+    <button matButton="filled" type="submit" [disabled]="saving()">Save</button>
+    <a matButton routerLink="/modules">Cancel</a>
+  </div>
+</form>

@@ -1,0 +1,21 @@
+<div class="header">
+  <h1>Modules</h1>
+  <a matButton="filled" routerLink="/modules/new">Add module</a>
+</div>
+
+<div class="grid">
+  @for (m of modules(); track m._id) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ m.name }}</mat-card-title>
+        <mat-card-subtitle>{{ m.code }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Lecturer: {{ m.lecturer }}</p>
+        <p>Semester: {{ m.semester }}</p>
+      </mat-card-content>
+    </mat-card>
+  } @empty {
+    <p>No modules yet.</p>
+  }
+</div>
