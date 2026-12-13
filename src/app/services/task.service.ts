@@ -2,11 +2,12 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Task, TaskInput } from '../models/task.model';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/v1/tasks';
+  private apiUrl = `${environment.apiUrl}/tasks`;
 
   getTasks(): Observable<Task[]> {
     return this.http.get<Task[]>(this.apiUrl);

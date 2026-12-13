@@ -2,11 +2,12 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { StudyModule, ModuleInput } from '../models/module.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ModuleService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/v1/modules';
+  private apiUrl = `${environment.apiUrl}/modules`;
 
   getModules(): Observable<StudyModule[]> {
     return this.http.get<StudyModule[]>(this.apiUrl);
