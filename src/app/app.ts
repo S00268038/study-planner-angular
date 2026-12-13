@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { inject } from '@angular/core';   // add inject to your existing @angular/core import
 import { AuthService } from './services/auth.service';
 
+
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule],

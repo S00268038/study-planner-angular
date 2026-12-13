@@ -8,6 +8,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const token = auth.token;
 
+    console.log('INTERCEPTOR', req.method, req.url, 'token?', !!token, 'api:', environment.apiUrl);
+
   // only attach the token to our own API, never to other websites
   const request =
     token && req.url.startsWith(environment.apiUrl)
