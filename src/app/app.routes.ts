@@ -15,6 +15,6 @@ export const routes: Routes = [
   { path: 'tasks', component: TaskList, canActivate: [authGuard] },
   { path: 'tasks/new', component: TaskForm, canActivate: [authGuard] },
   { path: 'tasks/:id/edit', component: TaskForm, canActivate: [authGuard] },
-  { path: 'login', component: Login, canActivate: [authGuard] },
-{ path: 'register', component: Register, canActivate: [authGuard] },
+  { path: 'login', component: Login},
+{ path: 'register', component: Register },
 ];
