@@ -1,9 +1,20 @@
-<mat-toolbar>
+<mat-toolbar color="primary">
   <span>Study Planner</span>
-  <a matButton routerLink="/modules" routerLinkActive="active">Modules</a>
-  <a matButton routerLink="/tasks" routerLinkActive="active">Tasks</a>
+
+  @if (auth.isAuthenticated()) {
+    <a matButton routerLink="/modules">Modules</a>
+    <a matButton routerLink="/tasks">Tasks</a>
+    <span style="flex: 1 1 auto"></span>
+    <span>{{ auth.currentUser()?.name }}</span>
+    <button matButton (click)="auth.logout()">Logout</button>
+  } @else {
+    <span style="flex: 1 1 auto"></span>
+    <a matButton routerLink="/login">Login</a>
+    <a matButton routerLink="/register">Register</a>
+  }
 </mat-toolbar>
 
+<router-outlet />
 <main>
   <router-outlet />
 </main>
